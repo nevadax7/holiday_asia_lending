@@ -220,7 +220,7 @@
       return;
     }
 
-    document.title = country.title + ' — курорты | IVC&HPA';
+    document.title = country.title + ' — курорты | IVCHPA';
     if (titleEl) titleEl.textContent = country.title;
 
     country.hotels.forEach(function (hotel) {
@@ -303,7 +303,7 @@
       return;
     }
 
-    document.title = hotel.name + ' — ' + hotel.location + ' | IVC&HPA';
+    document.title = hotel.name + ' — ' + hotel.location + ' | IVCHPA';
     if (nameEl) nameEl.textContent = hotel.name;
     var starsEl = document.getElementById('hotel-stars');
     if (starsEl) starsEl.innerHTML = hotel.stars ? starsSVG(hotel.stars) : '';
