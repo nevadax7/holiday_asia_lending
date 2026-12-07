@@ -251,6 +251,8 @@
     preloadTicketTemplate();
 
     var ctaBlock = document.getElementById('ticket-cta');
+    var optionsBlock = document.getElementById('participation-options');
+    var getNumberBtn = document.getElementById('get-number-btn');
     var resultBlock = document.getElementById('ticket-result');
     var numberEl = document.getElementById('ticket-number');
     var saveBtn = document.getElementById('save-btn');
@@ -258,6 +260,13 @@
     var currentNumber = null;
 
     participateBtn.addEventListener('click', function () {
+      var shouldOpen = optionsBlock.hidden;
+      optionsBlock.hidden = !shouldOpen;
+      participateBtn.setAttribute('aria-expanded', String(shouldOpen));
+      if (shouldOpen) optionsBlock.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+
+    getNumberBtn.addEventListener('click', function () {
       currentNumber = generateTicketNumber();
       numberEl.textContent = currentNumber;
       ctaBlock.hidden = true;
@@ -321,10 +330,58 @@
     });
   }
 
+  function setupClientForm() {
+    var form = document.getElementById('client-form');
+    if (!form) return;
+
+    var submitBtn = document.getElementById('form-submit');
+    var statusEl = document.getElementById('form-status');
+    var submitFrame = document.getElementById('form-submit-frame');
+    var formCard = document.getElementById('client-form-card');
+    var successBlock = document.getElementById('form-success');
+    var messengerError = document.getElementById('messenger-error');
+    var submitting = false;
+
+    function syncDateParts() {
+      Array.prototype.forEach.call(form.querySelectorAll('.google-date'), function (input) {
+        var entryId = input.getAttribute('data-entry-id');
+        var parts = input.value ? input.value.split('-') : ['', '', ''];
+        form.elements['entry.' + entryId + '_year'].value = parts[0] || '';
+        form.elements['entry.' + entryId + '_month'].value = parts[1] ? String(Number(parts[1])) : '';
+        form.elements['entry.' + entryId + '_day'].value = parts[2] ? String(Number(parts[2])) : '';
+      });
+    }
+
+    form.addEventListener('submit', function (event) {
+      var selectedMessenger = form.querySelector('input[name="entry.1188469411"]:checked');
+      if (!selectedMessenger) {
+        event.preventDefault();
+        messengerError.textContent = 'Выберите хотя бы один вариант.';
+        form.querySelector('input[name="entry.1188469411"]').focus();
+        return;
+      }
+      messengerError.textContent = '';
+      syncDateParts();
+      submitting = true;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Отправляем…';
+      statusEl.textContent = 'Пожалуйста, не закрывайте страницу.';
+    });
+
+    submitFrame.addEventListener('load', function () {
+      if (!submitting) return;
+      submitting = false;
+      formCard.hidden = true;
+      successBlock.hidden = false;
+      successBlock.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     resolveLogo();
     resolveInviteImage();
     resolveBackground();
     setupInvitationTicket();
+    setupClientForm();
   });
 })();

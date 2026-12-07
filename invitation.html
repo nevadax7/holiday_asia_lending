@@ -50,6 +50,7 @@
       <li><strong>Кто может участвовать:</strong> семейные пары или пары, состоящие в гражданском браке, в возрасте от 30 до 65 лет.</li>
       <li><strong>Продолжительность встречи:</strong> 90 минут. За это время вы познакомитесь с курортом и узнаете о новых возможностях путешествий во Вьетнаме, Таиланде, на Канарских островах и других популярных направлениях мира.</li>
       <li><strong>Получение подарка:</strong> одна семейная пара может получить только один подарок и только в день посещения клубной встречи.</li>
+      <li><strong>Эксклюзивная скидка 25%:</strong> предоставляется только в день посещения клубной встречи на приобретение туристических программ компании Holiday Asia.</li>
       <li>Подарки не подлежат передаче третьим лицам, обмену или выплате в денежном эквиваленте.</li>
     </ul>
 
@@ -57,7 +58,17 @@
   </div>
 
   <div class="ticket-cta" id="ticket-cta">
-    <button type="button" class="btn-participate" id="participate-btn">Участвовать</button>
+    <button type="button" class="btn-participate" id="participate-btn" aria-expanded="false" aria-controls="participation-options">Участвовать</button>
+    <div class="participation-options" id="participation-options" hidden>
+      <button type="button" class="participation-option participation-option--number" id="get-number-btn">
+        <span class="participation-option__title">Получить номер</span>
+        <span class="participation-option__note">Номер участника и приглашение</span>
+      </button>
+      <a class="participation-option participation-option--form" href="client-form.html">
+        <span class="participation-option__title">Заполнить форму</span>
+        <span class="participation-option__note">Запись на удобные дату и время</span>
+      </a>
+    </div>
   </div>
 
   <div class="ticket-result" id="ticket-result" hidden>
@@ -102,6 +113,6 @@
   <p class="site-footer__copy">© Holiday Asia Co LTD</p>
 </footer>
 
-<script src="script.js?v=olalani-3"></script>
+<script src="script.js?v=olalani-4"></script>
 </body>
 </html>

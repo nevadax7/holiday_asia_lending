@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Анкета участника — Holiday Asia</title>
+<script>document.write('<link rel="stylesheet" href="styles.css?t=' + Date.now() + '">');</script>
+</head>
+<body>
+
+<div id="bg-layer" class="bg-layer" data-src="background.png"></div>
+
+<header class="site-header">
+  <div class="wrap site-header__row">
+    <a href="index.html" class="brand-logo-link">
+      <img id="brand-logo-img" class="brand-logo-img" data-src="logo.png" alt="IVCHPA Holiday Asia" hidden>
+      <div id="brand-logo-fallback" class="brand-logo-fallback">IVCHPA<span>Holiday Asia</span></div>
+    </a>
+    <a href="invitation.html" class="back-link">← К приглашению</a>
+  </div>
+</header>
+
+<main class="page-content wrap form-page">
+  <p class="page-subtitle" style="margin-top:1.5rem;">Акция «Счастливая семья»</p>
+  <h1 class="form-page__title">Анкета участника</h1>
+  <p class="form-page__intro">Заполните короткую анкету, и мы подтвердим запись на клубную встречу.</p>
+
+  <section class="client-form-card" id="client-form-card">
+    <form id="client-form" class="client-form" action="https://docs.google.com/forms/d/e/1FAIpQLSdVk3ShcfZkiaeiMTPy6YJHaTx3xdD4JqK3Go8sXBZGqQNqZA/formResponse" method="post" target="form-submit-frame">
+      <input type="hidden" name="fvv" value="1">
+      <input type="hidden" name="pageHistory" value="0">
+
+      <div class="form-field">
+        <label for="people-count">Сколько вас человек? <span aria-hidden="true">*</span></label>
+        <select id="people-count" name="entry.274452084" required>
+          <option value="" selected disabled>Выберите количество</option>
+          <option value="2">2 человека</option>
+          <option value="3">3 человека</option>
+          <option value="4">4 человека</option>
+          <option value="5">5 человек</option>
+          <option value="6">6 человек</option>
+        </select>
+      </div>
+
+      <div class="form-field">
+        <label for="client-name">Имя и фамилия <span aria-hidden="true">*</span></label>
+        <input id="client-name" name="entry.1131533503" type="text" autocomplete="name" placeholder="Например, Анна Иванова" required>
+      </div>
+
+      <div class="form-field">
+        <label for="hotel-name">Отель, в котором вы остановились <span aria-hidden="true">*</span></label>
+        <input id="hotel-name" name="entry.1307359719" type="text" autocomplete="organization" placeholder="Название отеля" required>
+      </div>
+
+      <div class="form-grid form-grid--two">
+        <div class="form-field">
+          <label for="arrival-date">Дата заезда <span aria-hidden="true">*</span></label>
+          <input id="arrival-date" class="google-date" data-entry-id="612869562" type="date" required>
+          <input type="hidden" name="entry.612869562_year"><input type="hidden" name="entry.612869562_month"><input type="hidden" name="entry.612869562_day">
+        </div>
+        <div class="form-field">
+          <label for="departure-date">Дата выезда <span aria-hidden="true">*</span></label>
+          <input id="departure-date" class="google-date" data-entry-id="984972441" type="date" required>
+          <input type="hidden" name="entry.984972441_year"><input type="hidden" name="entry.984972441_month"><input type="hidden" name="entry.984972441_day">
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="phone-number">Номер телефона <span aria-hidden="true">*</span></label>
+        <input id="phone-number" name="entry.1332133014" type="tel" autocomplete="tel" inputmode="tel" placeholder="+84 123 456 789" required>
+      </div>
+
+      <fieldset class="form-field form-fieldset">
+        <legend>Какие мессенджеры привязаны к этому номеру?</legend>
+        <p class="field-help">Можно выбрать оба варианта.</p>
+        <div class="check-options">
+          <label class="check-option"><input type="checkbox" name="entry.1188469411" value="WhatsApp"><span>WhatsApp</span></label>
+          <label class="check-option"><input type="checkbox" name="entry.1188469411" value="Telegram"><span>Telegram</span></label>
+          <label class="check-option"><input type="checkbox" name="entry.1188469411" value="Не использую мессенджеры"><span>Не использую мессенджеры</span></label>
+        </div>
+        <p class="field-error" id="messenger-error" role="alert"></p>
+      </fieldset>
+
+      <div class="form-grid form-grid--two">
+        <div class="form-field">
+          <label for="visit-date">День посещения акции <span aria-hidden="true">*</span></label>
+          <input id="visit-date" class="google-date" data-entry-id="1244550888" type="date" required>
+          <input type="hidden" name="entry.1244550888_year"><input type="hidden" name="entry.1244550888_month"><input type="hidden" name="entry.1244550888_day">
+        </div>
+        <div class="form-field">
+          <label for="visit-time">Желаемое время <span aria-hidden="true">*</span></label>
+          <select id="visit-time" name="entry.108305869" required>
+            <option value="" selected disabled>Выберите время</option>
+            <option value="11:00">11:00</option>
+            <option value="12:30">12:30</option>
+            <option value="14:00">14:00</option>
+            <option value="16:00">16:00</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="partner-name">Партнёр Holiday Plus Asia</label>
+        <input id="partner-name" name="entry.1675485021" type="text" placeholder="Имя партнёра, если известно">
+      </div>
+
+      <p class="form-privacy">Нажимая «Отправить», вы передаёте данные Holiday Asia только для подтверждения участия в акции.</p>
+      <button class="form-submit" id="form-submit" type="submit">Отправить</button>
+      <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section class="form-success" id="form-success" hidden>
+    <div class="form-success__icon">✓</div>
+    <h2>Спасибо! Анкета отправлена</h2>
+    <p>Мы получили ваши данные и свяжемся с вами для подтверждения записи.</p>
+    <a href="invitation.html" class="btn-participate">Вернуться к приглашению</a>
+  </section>
+
+  <iframe title="Отправка анкеты" name="form-submit-frame" id="form-submit-frame" hidden></iframe>
+</main>
+
+<footer class="site-footer">
+  <p class="site-footer__copy">© Holiday Asia Co LTD</p>
+</footer>
+
+<script src="script.js?v=olalani-4"></script>
+</body>
+</html>
