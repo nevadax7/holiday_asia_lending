@@ -358,7 +358,6 @@
 
     var submitBtn = document.getElementById('form-submit');
     var statusEl = document.getElementById('form-status');
-    var submitFrame = document.getElementById('form-submit-frame');
     var formCard = document.getElementById('client-form-card');
     var successBlock = document.getElementById('form-success');
     var messengerError = document.getElementById('messenger-error');
@@ -384,18 +383,27 @@
       }
       messengerError.textContent = '';
       syncDateParts();
+      event.preventDefault();
       submitting = true;
       submitBtn.disabled = true;
       submitBtn.textContent = 'Отправляем…';
       statusEl.textContent = 'Пожалуйста, не закрывайте страницу.';
-    });
 
-    submitFrame.addEventListener('load', function () {
-      if (!submitting) return;
-      submitting = false;
-      formCard.hidden = true;
-      successBlock.hidden = false;
-      successBlock.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      fetch(form.action, {
+        method: 'POST',
+        mode: 'no-cors',
+        body: new FormData(form)
+      }).then(function () {
+        submitting = false;
+        formCard.hidden = true;
+        successBlock.hidden = false;
+        successBlock.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }).catch(function () {
+        submitting = false;
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Отправить';
+        statusEl.textContent = 'Не удалось отправить анкету. Проверьте интернет и попробуйте ещё раз.';
+      });
     });
   }
 
