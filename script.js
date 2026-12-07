@@ -52,8 +52,20 @@
     img.alt = alt || '';
     inner.appendChild(img);
 
+    var saveLink = document.createElement('a');
+    saveLink.className = 'lightbox-save';
+    saveLink.href = src;
+    saveLink.download = (src.split('/').pop() || 'holiday-asia-photo.jpg').split('?')[0];
+    saveLink.textContent = 'Сохранить фото';
+
+    var saveHint = document.createElement('p');
+    saveHint.className = 'lightbox-save-hint';
+    saveHint.textContent = 'На телефоне также можно нажать и удерживать фотографию.';
+
     overlay.appendChild(closeBtn);
     overlay.appendChild(inner);
+    overlay.appendChild(saveLink);
+    overlay.appendChild(saveHint);
 
     function close() {
       overlay.classList.remove('is-visible');
@@ -74,6 +86,16 @@
     document.body.classList.add('lightbox-open');
     document.body.appendChild(overlay);
     requestAnimationFrame(function () { overlay.classList.add('is-visible'); });
+  }
+
+  function setupUniversalImageViewer() {
+    document.addEventListener('click', function (event) {
+      var img = event.target.closest('.country-card__media img, .hotel-card__media img');
+      if (!img) return;
+      event.preventDefault();
+      event.stopPropagation();
+      openSimpleLightbox(img.currentSrc || img.src, img.alt || 'Holiday Asia');
+    });
   }
 
   function resolveInviteImage() {
@@ -381,6 +403,7 @@
     resolveLogo();
     resolveInviteImage();
     resolveBackground();
+    setupUniversalImageViewer();
     setupInvitationTicket();
     setupClientForm();
   });

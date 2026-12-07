@@ -75,7 +75,7 @@
 
   // ---------- Lightbox: единый переиспользуемый компонент для всех отелей ----------
   var Lightbox = (function () {
-    var overlay, imgEl, counterEl, closeBtn, prevBtn, nextBtn;
+    var overlay, imgEl, counterEl, closeBtn, prevBtn, nextBtn, saveLink, saveHint;
     var images = [];
     var altBase = '';
     var currentIndex = 0;
@@ -121,11 +121,21 @@
       counterEl = document.createElement('div');
       counterEl.className = 'lightbox-counter';
 
+      saveLink = document.createElement('a');
+      saveLink.className = 'lightbox-save';
+      saveLink.textContent = 'Сохранить фото';
+
+      saveHint = document.createElement('p');
+      saveHint.className = 'lightbox-save-hint';
+      saveHint.textContent = 'На телефоне также можно нажать и удерживать фотографию.';
+
       overlay.appendChild(closeBtn);
       overlay.appendChild(prevBtn);
       overlay.appendChild(inner);
       overlay.appendChild(nextBtn);
       overlay.appendChild(counterEl);
+      overlay.appendChild(saveLink);
+      overlay.appendChild(saveHint);
 
       overlay.addEventListener('click', function (e) {
         if (e.target === overlay) close();
@@ -158,6 +168,8 @@
       currentIndex = ((index % len) + len) % len;
       imgEl.src = withVersion(images[currentIndex]);
       imgEl.alt = altBase + ' — фотография ' + (currentIndex + 1);
+      saveLink.href = withVersion(images[currentIndex]);
+      saveLink.download = (images[currentIndex].split('/').pop() || 'holiday-asia-photo.jpg').split('?')[0];
       counterEl.textContent = (currentIndex + 1) + ' / ' + len;
     }
 
