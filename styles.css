@@ -940,6 +940,49 @@ body.lightbox-open{ overflow: hidden; }
   color: var(--text-muted);
   font-size: 16px;
 }
+.form-invitations{
+  max-width: 760px;
+  margin: 0 auto 2rem;
+  text-align: center;
+}
+.form-invitations h2{
+  margin: 0 0 .35rem;
+  color: var(--teal-dark);
+  font-size: clamp(22px, 4vw, 28px);
+}
+.form-invitations > p{
+  margin: 0 auto 1rem;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+.form-invitations__grid{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.form-invitation-card{
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid rgba(255,255,255,.82);
+  border-radius: var(--radius-md);
+  background: rgba(255,253,248,.94);
+  color: var(--teal-dark);
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  font: 800 14px/1.3 var(--font-sans);
+  transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+.form-invitation-card:hover{
+  transform: translateY(-3px);
+  border-color: var(--gold);
+  box-shadow: var(--shadow-md);
+}
+.form-invitation-card img{
+  width: 100%;
+  aspect-ratio: 1692 / 930;
+  object-fit: cover;
+}
+.form-invitation-card span{ display: block; padding: 10px 12px 11px; }
 .client-form-card,
 .form-success{
   max-width: 760px;
@@ -1037,6 +1080,7 @@ body.lightbox-open{ overflow: hidden; }
 .form-success p{ margin: 0 auto 1.5rem; max-width: 520px; color: var(--text-muted); }
 .form-success .btn-participate{ display: inline-block; text-decoration: none; }
 @media (max-width: 640px){
+  .form-invitations__grid{ grid-template-columns: 1fr; }
   .form-grid--two{ grid-template-columns: 1fr; }
   .client-form-card, .form-success{ border-radius: 20px; }
   .check-options{ flex-direction: column; align-items: stretch; }

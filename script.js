@@ -96,6 +96,13 @@
       event.stopPropagation();
       openSimpleLightbox(img.currentSrc || img.src, img.alt || 'Holiday Asia');
     });
+
+    Array.prototype.forEach.call(document.querySelectorAll('.form-invitation-card'), function (card) {
+      var openCardImage = function () {
+        openSimpleLightbox(card.getAttribute('data-image-src'), card.getAttribute('data-image-alt'));
+      };
+      card.addEventListener('click', openCardImage);
+    });
   }
 
   function resolveInviteImage() {
