@@ -962,27 +962,21 @@ body.lightbox-open{ overflow: hidden; }
   left: 50%;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 4px 18px;
-  color: #a67d25;
-  background: #fffaf0;
+  padding: 7px 20px;
+  border: 1px solid rgba(201,162,74,.55);
+  border-radius: 999px;
+  color: #9a731f;
+  background: linear-gradient(180deg, #fffdf8, #f8edcf);
+  box-shadow:
+    0 5px 14px rgba(98,72,19,.12),
+    inset 0 1px 0 rgba(255,255,255,.9);
   font-size: 12px;
   font-weight: 800;
-  letter-spacing: .13em;
+  letter-spacing: .11em;
   line-height: 1.4;
   text-transform: uppercase;
   transform: translate(-50%, -50%);
   white-space: nowrap;
-}
-.form-invitations__label::before,
-.form-invitations__label::after{
-  content: "";
-  width: 34px;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--gold));
-}
-.form-invitations__label::after{
-  background: linear-gradient(90deg, var(--gold), transparent);
 }
 .form-invitations h2{
   margin: 0 0 .35rem;
@@ -1132,12 +1126,10 @@ body.lightbox-open{ overflow: hidden; }
     border-radius: 20px;
   }
   .form-invitations__label{
-    padding: 3px 10px;
-    font-size: 9.5px;
-    letter-spacing: .1em;
+    padding: 5px 13px;
+    font-size: 10px;
+    letter-spacing: .08em;
   }
-  .form-invitations__label::before,
-  .form-invitations__label::after{ width: 18px; }
   .form-invitations h2{ font-size: clamp(19px, 5.5vw, 23px); }
   .form-invitations > p{
     margin-bottom: .8rem;
