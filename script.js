@@ -373,6 +373,32 @@
       });
     }
 
+    function getCheckedMessengers() {
+      return Array.prototype.map.call(
+        form.querySelectorAll('input[name="entry.1188469411"]:checked'),
+        function (input) { return input.value; }
+      ).join(', ');
+    }
+
+    function buildEmailPayload() {
+      return {
+        '_subject': 'Новая заявка — акция «Счастливая семья»',
+        '_template': 'table',
+        '_captcha': 'false',
+        'Имя и фамилия': document.getElementById('client-name').value,
+        'Количество гостей': document.getElementById('people-count').value,
+        'Отель': document.getElementById('hotel-name').value,
+        'Дата заезда': document.getElementById('arrival-date').value,
+        'Дата выезда': document.getElementById('departure-date').value,
+        'Номер телефона': document.getElementById('phone-number').value,
+        'Мессенджеры': getCheckedMessengers(),
+        'День посещения акции': document.getElementById('visit-date').value,
+        'Желаемое время': document.getElementById('visit-time').value,
+        'Партнёр Holiday Asia': document.getElementById('partner-name').value || 'Не указан',
+        'Страница анкеты': window.location.href
+      };
+    }
+
     form.addEventListener('submit', function (event) {
       var selectedMessenger = form.querySelector('input[name="entry.1188469411"]:checked');
       if (!selectedMessenger) {
@@ -389,10 +415,24 @@
       submitBtn.textContent = 'Отправляем…';
       statusEl.textContent = 'Пожалуйста, не закрывайте страницу.';
 
-      fetch(form.action, {
+      var emailRequest = fetch('https://formsubmit.co/ajax/alex.ivchpa@gmail.com', {
         method: 'POST',
-        mode: 'no-cors',
-        body: new FormData(form)
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify(buildEmailPayload())
+      }).then(function (response) {
+        if (!response.ok) throw new Error('email-submit-failed');
+        return response.json();
+      });
+
+      emailRequest.then(function () {
+        return fetch(form.action, {
+          method: 'POST',
+          mode: 'no-cors',
+          body: new FormData(form)
+        });
       }).then(function () {
         submitting = false;
         formCard.hidden = true;
