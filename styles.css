@@ -996,6 +996,14 @@ body.lightbox-open{ overflow: hidden; }
   -webkit-backdrop-filter: blur(8px);
 }
 .client-form{ display: grid; gap: 22px; }
+.form-honeypot{
+  position: absolute !important;
+  left: -10000px !important;
+  width: 1px !important;
+  height: 1px !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
 .form-grid{ display: grid; gap: 18px; }
 .form-grid--two{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .form-field{ min-width: 0; }

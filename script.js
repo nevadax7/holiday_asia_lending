@@ -370,78 +370,59 @@
     var messengerError = document.getElementById('messenger-error');
     var submitting = false;
 
-    function syncDateParts() {
-      Array.prototype.forEach.call(form.querySelectorAll('.google-date'), function (input) {
-        var entryId = input.getAttribute('data-entry-id');
-        var parts = input.value ? input.value.split('-') : ['', '', ''];
-        form.elements['entry.' + entryId + '_year'].value = parts[0] || '';
-        form.elements['entry.' + entryId + '_month'].value = parts[1] ? String(Number(parts[1])) : '';
-        form.elements['entry.' + entryId + '_day'].value = parts[2] ? String(Number(parts[2])) : '';
-      });
-    }
-
     function getCheckedMessengers() {
       return Array.prototype.map.call(
-        form.querySelectorAll('input[name="entry.1188469411"]:checked'),
+        form.querySelectorAll('input[name="messenger"]:checked'),
         function (input) { return input.value; }
       ).join(', ');
     }
 
-    function buildEmailPayload() {
+    function buildSubmissionPayload() {
+      var clientName = document.getElementById('client-name').value.trim();
+      var visitDate = document.getElementById('visit-date').value;
+      var visitTime = document.getElementById('visit-time').value;
       return {
-        '_subject': 'Новая заявка — акция «Счастливая семья»',
-        '_template': 'table',
-        '_captcha': 'false',
-        'Имя и фамилия': document.getElementById('client-name').value,
+        'subject': 'Новая заявка — ' + clientName + ' — ' + visitDate + ' ' + visitTime,
+        'name': clientName,
+        'phone': document.getElementById('phone-number').value,
         'Количество гостей': document.getElementById('people-count').value,
         'Отель': document.getElementById('hotel-name').value,
         'Дата заезда': document.getElementById('arrival-date').value,
         'Дата выезда': document.getElementById('departure-date').value,
-        'Номер телефона': document.getElementById('phone-number').value,
         'Мессенджеры': getCheckedMessengers(),
-        'День посещения акции': document.getElementById('visit-date').value,
-        'Желаемое время': document.getElementById('visit-time').value,
+        'День посещения акции': visitDate,
+        'Желаемое время': visitTime,
         'Партнёр Holiday Asia': document.getElementById('partner-name').value || 'Не указан',
         'Страница анкеты': window.location.href
       };
     }
 
     form.addEventListener('submit', function (event) {
-      var selectedMessenger = form.querySelector('input[name="entry.1188469411"]:checked');
+      var selectedMessenger = form.querySelector('input[name="messenger"]:checked');
       if (!selectedMessenger) {
         event.preventDefault();
         messengerError.textContent = 'Выберите хотя бы один вариант.';
-        form.querySelector('input[name="entry.1188469411"]').focus();
+        form.querySelector('input[name="messenger"]').focus();
         return;
       }
       messengerError.textContent = '';
-      syncDateParts();
       event.preventDefault();
       submitting = true;
       submitBtn.disabled = true;
       submitBtn.textContent = 'Отправляем…';
       statusEl.textContent = 'Пожалуйста, не закрывайте страницу.';
 
-      var emailRequest = fetch('https://formsubmit.co/ajax/alex.ivchpa@gmail.com', {
+      fetch(form.action, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           'Accept': 'application/json'
         },
-        body: JSON.stringify(buildEmailPayload())
+        body: JSON.stringify(buildSubmissionPayload())
       }).then(function (response) {
-        if (!response.ok) throw new Error('email-submit-failed');
+        if (!response.ok) throw new Error('formspree-submit-failed');
         return response.json();
-      });
-
-      var googleRequest = fetch(form.action, {
-        method: 'POST',
-        mode: 'no-cors',
-        body: new FormData(form)
-      });
-
-      Promise.allSettled([googleRequest, emailRequest]).then(function (results) {
-        if (results[0].status !== 'fulfilled') throw new Error('google-submit-failed');
+      }).then(function () {
         submitting = false;
         formCard.hidden = true;
         successBlock.hidden = false;

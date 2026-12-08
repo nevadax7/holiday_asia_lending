@@ -41,13 +41,12 @@
   </section>
 
   <section class="client-form-card" id="client-form-card">
-    <form id="client-form" class="client-form" action="https://docs.google.com/forms/d/e/1FAIpQLSdVk3ShcfZkiaeiMTPy6YJHaTx3xdD4JqK3Go8sXBZGqQNqZA/formResponse" method="post">
-      <input type="hidden" name="fvv" value="1">
-      <input type="hidden" name="pageHistory" value="0">
+    <form id="client-form" class="client-form" action="https://formspree.io/f/xbgylarq" method="post">
+      <input class="form-honeypot" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
 
       <div class="form-field">
         <label for="people-count">Сколько вас человек? <span aria-hidden="true">*</span></label>
-        <select id="people-count" name="entry.274452084" required>
+        <select id="people-count" name="people_count" required>
           <option value="" selected disabled>Количество гостей</option>
           <option value="2">2 человека</option>
           <option value="3">3 человека</option>
@@ -59,39 +58,37 @@
 
       <div class="form-field">
         <label for="client-name">Имя и фамилия <span aria-hidden="true">*</span></label>
-        <input id="client-name" name="entry.1131533503" type="text" autocomplete="name" placeholder="Например, Анна Иванова" required>
+        <input id="client-name" name="name" type="text" autocomplete="name" placeholder="Например, Анна Иванова" required>
       </div>
 
       <div class="form-field">
         <label for="hotel-name">Отель, в котором вы остановились <span aria-hidden="true">*</span></label>
-        <input id="hotel-name" name="entry.1307359719" type="text" autocomplete="organization" placeholder="Название отеля" required>
+        <input id="hotel-name" name="hotel" type="text" autocomplete="organization" placeholder="Название отеля" required>
       </div>
 
       <div class="form-grid form-grid--two">
         <div class="form-field">
           <label for="arrival-date">Дата заезда <span aria-hidden="true">*</span></label>
-          <input id="arrival-date" class="google-date" data-entry-id="612869562" type="date" required>
-          <input type="hidden" name="entry.612869562_year"><input type="hidden" name="entry.612869562_month"><input type="hidden" name="entry.612869562_day">
+          <input id="arrival-date" name="arrival_date" type="date" required>
         </div>
         <div class="form-field">
           <label for="departure-date">Дата выезда <span aria-hidden="true">*</span></label>
-          <input id="departure-date" class="google-date" data-entry-id="984972441" type="date" required>
-          <input type="hidden" name="entry.984972441_year"><input type="hidden" name="entry.984972441_month"><input type="hidden" name="entry.984972441_day">
+          <input id="departure-date" name="departure_date" type="date" required>
         </div>
       </div>
 
       <div class="form-field">
         <label for="phone-number">Номер телефона <span aria-hidden="true">*</span></label>
-        <input id="phone-number" name="entry.1332133014" type="tel" autocomplete="tel" inputmode="tel" placeholder="+84 123 456 789" required>
+        <input id="phone-number" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+84 123 456 789" required>
       </div>
 
       <fieldset class="form-field form-fieldset">
         <legend>Какие мессенджеры привязаны к этому номеру?</legend>
         <p class="field-help">Можно выбрать оба варианта.</p>
         <div class="check-options">
-          <label class="check-option"><input type="checkbox" name="entry.1188469411" value="WhatsApp"><span>WhatsApp</span></label>
-          <label class="check-option"><input type="checkbox" name="entry.1188469411" value="Telegram"><span>Telegram</span></label>
-          <label class="check-option"><input type="checkbox" name="entry.1188469411" value="Не использую мессенджеры"><span>Не использую мессенджеры</span></label>
+          <label class="check-option"><input type="checkbox" name="messenger" value="WhatsApp"><span>WhatsApp</span></label>
+          <label class="check-option"><input type="checkbox" name="messenger" value="Telegram"><span>Telegram</span></label>
+          <label class="check-option"><input type="checkbox" name="messenger" value="Не использую мессенджеры"><span>Не использую мессенджеры</span></label>
         </div>
         <p class="field-error" id="messenger-error" role="alert"></p>
       </fieldset>
@@ -99,12 +96,11 @@
       <div class="form-grid form-grid--two">
         <div class="form-field">
           <label for="visit-date">День посещения акции <span aria-hidden="true">*</span></label>
-          <input id="visit-date" class="google-date" data-entry-id="1244550888" type="date" required>
-          <input type="hidden" name="entry.1244550888_year"><input type="hidden" name="entry.1244550888_month"><input type="hidden" name="entry.1244550888_day">
+          <input id="visit-date" name="visit_date" type="date" required>
         </div>
         <div class="form-field">
           <label for="visit-time">Желаемое время <span aria-hidden="true">*</span></label>
-          <select id="visit-time" name="entry.108305869" required>
+          <select id="visit-time" name="visit_time" required>
             <option value="" selected disabled>Выберите время</option>
             <option value="11:00">11:00</option>
             <option value="12:30">12:30</option>
@@ -116,7 +112,7 @@
 
       <div class="form-field">
         <label for="partner-name">Партнёр Holiday Asia</label>
-        <input id="partner-name" name="entry.1675485021" type="text" placeholder="Имя партнёра, если известно">
+        <input id="partner-name" name="partner" type="text" placeholder="Имя партнёра, если известно">
       </div>
 
       <p class="form-privacy">Нажимая «Отправить», вы передаёте данные Holiday Asia только для подтверждения участия в акции.</p>
@@ -138,6 +134,6 @@
   <p class="site-footer__copy">© Holiday Asia Co LTD</p>
 </footer>
 
-<script src="script.js?v=form-5"></script>
+<script src="script.js?v=formspree-1"></script>
 </body>
 </html>
