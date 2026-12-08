@@ -427,13 +427,14 @@
         return response.json();
       });
 
-      emailRequest.then(function () {
-        return fetch(form.action, {
-          method: 'POST',
-          mode: 'no-cors',
-          body: new FormData(form)
-        });
-      }).then(function () {
+      var googleRequest = fetch(form.action, {
+        method: 'POST',
+        mode: 'no-cors',
+        body: new FormData(form)
+      });
+
+      Promise.allSettled([googleRequest, emailRequest]).then(function (results) {
+        if (results[0].status !== 'fulfilled') throw new Error('google-submit-failed');
         submitting = false;
         formCard.hidden = true;
         successBlock.hidden = false;
