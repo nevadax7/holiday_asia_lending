@@ -941,9 +941,48 @@ body.lightbox-open{ overflow: hidden; }
   font-size: 16px;
 }
 .form-invitations{
+  position: relative;
   max-width: 760px;
   margin: 0 auto 2rem;
+  padding: clamp(32px, 5vw, 44px) clamp(18px, 4vw, 34px) clamp(20px, 4vw, 32px);
+  border: 1.5px solid rgba(201,162,74,.78);
+  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(145deg, rgba(255,253,248,.98), rgba(252,247,236,.94));
+  box-shadow:
+    0 16px 42px rgba(43,36,26,.13),
+    inset 0 0 0 1px rgba(255,255,255,.7);
   text-align: center;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.form-invitations__label{
+  position: absolute;
+  top: 0;
+  left: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 18px;
+  color: #a67d25;
+  background: #fffaf0;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .13em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+}
+.form-invitations__label::before,
+.form-invitations__label::after{
+  content: "";
+  width: 34px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+.form-invitations__label::after{
+  background: linear-gradient(90deg, var(--gold), transparent);
 }
 .form-invitations h2{
   margin: 0 0 .35rem;
@@ -1088,6 +1127,23 @@ body.lightbox-open{ overflow: hidden; }
 .form-success p{ margin: 0 auto 1.5rem; max-width: 520px; color: var(--text-muted); }
 .form-success .btn-participate{ display: inline-block; text-decoration: none; }
 @media (max-width: 640px){
+  .form-invitations{
+    padding: 31px 10px 14px;
+    border-radius: 20px;
+  }
+  .form-invitations__label{
+    padding: 3px 10px;
+    font-size: 9.5px;
+    letter-spacing: .1em;
+  }
+  .form-invitations__label::before,
+  .form-invitations__label::after{ width: 18px; }
+  .form-invitations h2{ font-size: clamp(19px, 5.5vw, 23px); }
+  .form-invitations > p{
+    margin-bottom: .8rem;
+    font-size: 13px;
+    line-height: 1.5;
+  }
   .form-invitations__grid{
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
