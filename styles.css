@@ -766,15 +766,94 @@ body.lightbox-open{ overflow: hidden; }
 }
 .terms-list li{ margin-bottom: 6px; }
 
+.gift-section{
+  margin: 1.8rem 0 2rem;
+  padding: clamp(20px, 4vw, 30px);
+  border: 1px solid rgba(201,162,74,.42);
+  border-radius: var(--radius-lg);
+  background: rgba(255,253,248,.9);
+  box-shadow: var(--shadow-sm);
+}
 .gift-line{
   font-size: 18px;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--teal-dark);
-  text-align: center;
-  margin: 1.5em 0 0.6em;
+  text-align: left;
+  margin: 0 0 1rem;
 }
-.gift-line--main{
-  color: var(--gold);
+.prose .gift-list{
+  margin: 0 0 1.4rem;
+  padding: 0;
+  list-style: none;
+}
+.prose .gift-list li{
+  position: relative;
+  margin: 0;
+  padding: 8px 0 8px 24px;
+  border-bottom: 1px solid rgba(43,36,26,.09);
+  line-height: 1.5;
+}
+.prose .gift-list li:last-child{ border-bottom: 0; }
+.prose .gift-list li::before{
+  content: "";
+  position: absolute;
+  top: 18px;
+  left: 2px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 4px rgba(201,162,74,.15);
+}
+.gift-highlight{
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 17px 18px;
+  border: 1px solid rgba(201,162,74,.72);
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(248,237,207,.9), rgba(255,253,248,.98));
+  box-shadow: inset 4px 0 0 var(--gold), 0 8px 22px rgba(43,36,26,.09);
+}
+.gift-highlight__icon{
+  flex: 0 0 auto;
+  font-size: 27px;
+  line-height: 1;
+}
+.prose .gift-highlight p{
+  margin: 0;
+  line-height: 1.45;
+}
+.gift-highlight p > span{
+  display: block;
+  margin-bottom: 3px;
+  color: #916b1d;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.prose .gift-highlight strong{
+  display: block;
+  color: var(--teal-dark);
+  font-size: clamp(18px, 3.2vw, 22px);
+  font-weight: 900;
+  line-height: 1.35;
+}
+@media (max-width: 640px){
+  .gift-section{
+    padding: 18px 16px;
+    border-radius: 20px;
+  }
+  .gift-line{ font-size: 16px; }
+  .gift-highlight{
+    align-items: flex-start;
+    gap: 10px;
+    padding: 15px 13px;
+    border-radius: 15px;
+  }
+  .gift-highlight__icon{ font-size: 22px; }
+  .prose .gift-highlight strong{ font-size: 17px; }
 }
 
 /* ---------- invitation: participate + ticket ---------- */
