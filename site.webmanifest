@@ -1,0 +1,16 @@
+{
+  "name": "Holiday Asia — Акция «Счастливая семья»",
+  "short_name": "Holiday Asia",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fffdf8",
+  "theme_color": "#0c4a4d",
+  "icons": [
+    {
+      "src": "site-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
