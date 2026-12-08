@@ -1088,7 +1088,15 @@ body.lightbox-open{ overflow: hidden; }
 .form-success p{ margin: 0 auto 1.5rem; max-width: 520px; color: var(--text-muted); }
 .form-success .btn-participate{ display: inline-block; text-decoration: none; }
 @media (max-width: 640px){
-  .form-invitations__grid{ grid-template-columns: 1fr; }
+  .form-invitations__grid{
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .form-invitation-card{ border-radius: 12px; }
+  .form-invitation-card span{
+    padding: 7px 4px 8px;
+    font-size: 11.5px;
+  }
   .form-grid--two{ grid-template-columns: 1fr; }
   .client-form-card, .form-success{ border-radius: 20px; }
   .check-options{ flex-direction: column; align-items: stretch; }
