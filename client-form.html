@@ -129,8 +129,25 @@
   <section class="form-success" id="form-success" hidden>
     <div class="form-success__icon">✓</div>
     <h2>Спасибо! Анкета отправлена</h2>
-    <p>Мы получили ваши данные и свяжемся с вами для подтверждения записи.</p>
+    <p>Мы получили ваши данные и свяжемся с вами для подтверждения записи. Ваше приглашение уже готово.</p>
+
+    <div class="form-ticket-number">
+      <span>Ваш номер участника</span>
+      <strong id="form-ticket-number">0000000</strong>
+    </div>
+
+    <button type="button" class="form-ticket-preview" id="form-ticket-preview" aria-label="Открыть приглашение на весь экран" hidden>
+      <img id="form-ticket-image" alt="Приглашение Holiday Asia с номером участника">
+      <span>Нажмите на приглашение, чтобы открыть его на весь экран</span>
+    </button>
+
+    <div class="form-ticket-actions" id="form-ticket-actions" hidden>
+      <button type="button" class="btn-save" id="form-ticket-open">Открыть на весь экран</button>
+      <button type="button" class="btn-save btn-save--primary" id="form-ticket-save">Сохранить приглашение</button>
+    </div>
+    <p class="ticket-save-status" id="form-ticket-status" role="status" aria-live="polite">Готовим приглашение…</p>
     <a href="invitation.html" class="btn-participate">Вернуться к приглашению</a>
+    <canvas id="form-ticket-canvas" hidden></canvas>
   </section>
 
 </main>
@@ -139,6 +156,6 @@
   <p class="site-footer__copy">© Holiday Asia Co LTD</p>
 </footer>
 
-<script src="script.js?v=formspree-1"></script>
+<script src="script.js?v=form-ticket-1"></script>
 </body>
 </html>

@@ -31,7 +31,7 @@
   // стрелок/счётчика (тут всего одно изображение). Картинка открывается
   // как обычный <img>, поэтому на телефоне доступно "нажать и удерживать →
   // Сохранить изображение", а на компьютере — клик правой кнопкой мыши.
-  function openSimpleLightbox(src, alt) {
+  function openSimpleLightbox(src, alt, fileName) {
     var overlay = document.createElement('div');
     overlay.className = 'lightbox-overlay';
     overlay.setAttribute('role', 'dialog');
@@ -55,7 +55,7 @@
     var saveLink = document.createElement('a');
     saveLink.className = 'lightbox-save';
     saveLink.href = src;
-    saveLink.download = (src.split('/').pop() || 'holiday-asia-photo.jpg').split('?')[0];
+    saveLink.download = fileName || (src.split('/').pop() || 'holiday-asia-photo.jpg').split('?')[0];
     saveLink.textContent = 'Сохранить фото';
 
     var saveHint = document.createElement('p');
@@ -206,8 +206,8 @@
     }
   }
 
-  function drawTicketCanvas(number, callback) {
-    var canvas = document.getElementById('ticket-canvas');
+  function drawTicketCanvas(number, callback, canvasId) {
+    var canvas = document.getElementById(canvasId || 'ticket-canvas');
     if (!canvas) { callback({ error: 'no-canvas' }); return; }
     var ctx = canvas.getContext('2d');
 
@@ -273,6 +273,32 @@
     }
   }
 
+  function saveTicketBlob(blob, fileName, statusEl) {
+    if (isIOS()) {
+      openImageFullScreen(blob, statusEl);
+      return;
+    }
+
+    var file = null;
+    try { file = new File([blob], fileName, { type: 'image/png' }); } catch (err) { file = null; }
+
+    var canUseShare = false;
+    if (isAndroid()) {
+      try { canUseShare = !!(file && navigator.canShare && navigator.canShare({ files: [file] })); } catch (err) { canUseShare = false; }
+    }
+
+    if (canUseShare) {
+      navigator.share({ files: [file], title: 'Holiday Asia' })
+        .then(function () { statusEl.textContent = 'Готово!'; })
+        .catch(function (err) {
+          if (err && err.name === 'AbortError') { statusEl.textContent = ''; return; }
+          downloadBlob(blob, fileName, statusEl);
+        });
+    } else {
+      downloadBlob(blob, fileName, statusEl);
+    }
+  }
+
   function setupInvitationTicket() {
     var participateBtn = document.getElementById('participate-btn');
     if (!participateBtn) return;
@@ -331,30 +357,7 @@
         var blob = result.blob;
         var fileName = 'holiday-asia-' + currentNumber + '.png';
 
-        if (isIOS()) {
-          // На iPhone — всегда напрямую, без скачивания файла (см. пояснение выше).
-          openImageFullScreen(blob, statusEl);
-          return;
-        }
-
-        var file = null;
-        try { file = new File([blob], fileName, { type: 'image/png' }); } catch (err) { file = null; }
-
-        var canUseShare = false;
-        if (isAndroid()) {
-          try { canUseShare = !!(file && navigator.canShare && navigator.canShare({ files: [file] })); } catch (err) { canUseShare = false; }
-        }
-
-        if (canUseShare) {
-          navigator.share({ files: [file], title: 'Holiday Asia' })
-            .then(function () { statusEl.textContent = 'Готово!'; })
-            .catch(function (err) {
-              if (err && err.name === 'AbortError') { statusEl.textContent = ''; return; }
-              downloadBlob(blob, fileName, statusEl);
-            });
-        } else {
-          downloadBlob(blob, fileName, statusEl);
-        }
+        saveTicketBlob(blob, fileName, statusEl);
       });
     });
   }
@@ -369,6 +372,11 @@
     var successBlock = document.getElementById('form-success');
     var messengerError = document.getElementById('messenger-error');
     var submitting = false;
+    var formTicketBlob = null;
+    var formTicketUrl = '';
+    var formTicketFileName = '';
+
+    preloadTicketTemplate();
 
     function getCheckedMessengers() {
       return Array.prototype.map.call(
@@ -377,12 +385,13 @@
       ).join(', ');
     }
 
-    function buildSubmissionPayload() {
+    function buildSubmissionPayload(participantNumber) {
       var clientName = document.getElementById('client-name').value.trim();
       var visitDate = document.getElementById('visit-date').value;
       var visitTime = document.getElementById('visit-time').value;
       return {
         'subject': 'Новая заявка — ' + clientName + ' — ' + visitDate + ' ' + visitTime,
+        'Номер участника': participantNumber,
         'name': clientName,
         'phone': document.getElementById('phone-number').value,
         'Количество гостей': document.getElementById('people-count').value,
@@ -397,7 +406,51 @@
       };
     }
 
+    function showFormTicket(participantNumber) {
+      var numberEl = document.getElementById('form-ticket-number');
+      var previewBtn = document.getElementById('form-ticket-preview');
+      var previewImg = document.getElementById('form-ticket-image');
+      var actions = document.getElementById('form-ticket-actions');
+      var openBtn = document.getElementById('form-ticket-open');
+      var saveBtn = document.getElementById('form-ticket-save');
+      var ticketStatus = document.getElementById('form-ticket-status');
+
+      numberEl.textContent = participantNumber;
+      ticketStatus.textContent = 'Готовим приглашение…';
+
+      drawTicketCanvas(participantNumber, function (result) {
+        if (result.error) {
+          ticketStatus.textContent = result.error === 'template-missing'
+            ? 'Не удалось загрузить изображение приглашения. Обновите страницу и попробуйте снова.'
+            : 'Анкета отправлена, но картинку не удалось подготовить. Сохраните номер участника.';
+          return;
+        }
+
+        formTicketBlob = result.blob;
+        formTicketFileName = 'holiday-asia-' + participantNumber + '.png';
+        formTicketUrl = URL.createObjectURL(formTicketBlob);
+        previewImg.src = formTicketUrl;
+        previewBtn.hidden = false;
+        actions.hidden = false;
+        ticketStatus.textContent = 'Приглашение готово. Откройте или сохраните его на устройство.';
+
+        var openTicket = function () {
+          openSimpleLightbox(formTicketUrl, 'Приглашение Holiday Asia, номер ' + participantNumber, formTicketFileName);
+        };
+        previewBtn.addEventListener('click', openTicket);
+        openBtn.addEventListener('click', openTicket);
+        saveBtn.addEventListener('click', function () {
+          ticketStatus.textContent = 'Сохраняем приглашение…';
+          saveTicketBlob(formTicketBlob, formTicketFileName, ticketStatus);
+        });
+      }, 'form-ticket-canvas');
+    }
+
     form.addEventListener('submit', function (event) {
+      if (submitting) {
+        event.preventDefault();
+        return;
+      }
       var selectedMessenger = form.querySelector('input[name="messenger"]:checked');
       if (!selectedMessenger) {
         event.preventDefault();
@@ -411,6 +464,7 @@
       submitBtn.disabled = true;
       submitBtn.textContent = 'Отправляем…';
       statusEl.textContent = 'Пожалуйста, не закрывайте страницу.';
+      var participantNumber = generateTicketNumber();
 
       fetch(form.action, {
         method: 'POST',
@@ -418,7 +472,7 @@
           'Content-Type': 'application/json',
           'Accept': 'application/json'
         },
-        body: JSON.stringify(buildSubmissionPayload())
+        body: JSON.stringify(buildSubmissionPayload(participantNumber))
       }).then(function (response) {
         if (!response.ok) throw new Error('formspree-submit-failed');
         return response.json();
@@ -426,6 +480,7 @@
         submitting = false;
         formCard.hidden = true;
         successBlock.hidden = false;
+        showFormTicket(participantNumber);
         successBlock.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }).catch(function () {
         submitting = false;

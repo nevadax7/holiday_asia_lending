@@ -1199,6 +1199,66 @@ body.lightbox-open{ overflow: hidden; }
 .form-success h2{ margin: 0 0 .5rem; color: var(--teal-dark); font-size: 28px; }
 .form-success p{ margin: 0 auto 1.5rem; max-width: 520px; color: var(--text-muted); }
 .form-success .btn-participate{ display: inline-block; text-decoration: none; }
+.form-ticket-number{
+  max-width: 360px;
+  margin: 0 auto 1.25rem;
+  padding: 14px 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--cream-deep);
+}
+.form-ticket-number span{
+  display: block;
+  margin-bottom: 5px;
+  color: var(--teal);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.form-ticket-number strong{
+  display: block;
+  color: var(--teal-dark);
+  font-size: clamp(30px, 8vw, 42px);
+  letter-spacing: .04em;
+}
+.form-ticket-preview{
+  width: 100%;
+  margin: 0 auto 1rem;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--white);
+  color: var(--teal-dark);
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+}
+.form-ticket-preview img{
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.form-ticket-preview span{
+  display: block;
+  padding: 11px 14px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.form-ticket-actions{
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: .75rem;
+}
+.form-ticket-actions .btn-save{ margin-top: 0; }
+.btn-save--primary{
+  color: var(--white);
+  border-color: var(--gold);
+  background: linear-gradient(160deg, var(--teal), var(--teal-dark));
+}
+.form-success .ticket-save-status{ margin-bottom: 1.25rem; }
 @media (max-width: 640px){
   .form-invitations{
     padding: 31px 10px 14px;
@@ -1227,6 +1287,8 @@ body.lightbox-open{ overflow: hidden; }
   .form-grid--two{ grid-template-columns: 1fr; }
   .client-form-card, .form-success{ border-radius: 20px; }
   .check-options{ flex-direction: column; align-items: stretch; }
+  .form-ticket-actions{ flex-direction: column; }
+  .form-ticket-actions .btn-save{ width: 100%; }
 }
 
 /* ---------- footer ---------- */
