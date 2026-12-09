@@ -310,9 +310,50 @@
     var getNumberBtn = document.getElementById('get-number-btn');
     var resultBlock = document.getElementById('ticket-result');
     var numberEl = document.getElementById('ticket-number');
+    var previewBtn = document.getElementById('ticket-preview');
+    var previewImg = document.getElementById('ticket-image');
+    var actions = document.getElementById('ticket-actions');
+    var openBtn = document.getElementById('ticket-open-btn');
     var saveBtn = document.getElementById('save-btn');
     var statusEl = document.getElementById('ticket-save-status');
     var currentNumber = null;
+    var currentTicketBlob = null;
+    var currentTicketUrl = '';
+    var currentTicketFileName = '';
+
+    function openCurrentTicket() {
+      if (!currentTicketUrl || !currentNumber) return;
+      openSimpleLightbox(
+        currentTicketUrl,
+        'Приглашение Holiday Asia, номер ' + currentNumber,
+        currentTicketFileName
+      );
+    }
+
+    function prepareCurrentTicket() {
+      statusEl.textContent = 'Готовим приглашение…';
+      previewBtn.hidden = true;
+      actions.hidden = true;
+      currentTicketBlob = null;
+
+      drawTicketCanvas(currentNumber, function (result) {
+        if (result.error) {
+          statusEl.textContent = result.error === 'template-missing'
+            ? 'Не удалось загрузить изображение приглашения. Обновите страницу и попробуйте снова.'
+            : 'Не удалось подготовить картинку. Попробуйте ещё раз.';
+          return;
+        }
+
+        if (currentTicketUrl) URL.revokeObjectURL(currentTicketUrl);
+        currentTicketBlob = result.blob;
+        currentTicketFileName = 'holiday-asia-' + currentNumber + '.png';
+        currentTicketUrl = URL.createObjectURL(currentTicketBlob);
+        previewImg.src = currentTicketUrl;
+        previewBtn.hidden = false;
+        actions.hidden = false;
+        statusEl.textContent = 'Приглашение готово. Откройте или сохраните его на устройство.';
+      });
+    }
 
     participateBtn.addEventListener('click', function () {
       var shouldOpen = optionsBlock.hidden;
@@ -326,39 +367,21 @@
       numberEl.textContent = currentNumber;
       ctaBlock.hidden = true;
       resultBlock.hidden = false;
-      statusEl.textContent = '';
+      prepareCurrentTicket();
+      resultBlock.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
+
+    previewBtn.addEventListener('click', openCurrentTicket);
+    openBtn.addEventListener('click', openCurrentTicket);
 
     saveBtn.addEventListener('click', function () {
       if (!currentNumber) return;
-      statusEl.textContent = 'Готовим изображение…';
-
-      var settled = false;
-      var timeoutId = setTimeout(function () {
-        if (settled) return;
-        settled = true;
-        statusEl.textContent = 'Не получилось подготовить картинку (слишком долго). Проверьте интернет и нажмите «Сохранить» ещё раз.';
-      }, 10000);
-
-      drawTicketCanvas(currentNumber, function (result) {
-        if (settled) return;
-        settled = true;
-        clearTimeout(timeoutId);
-
-        if (result.error) {
-          if (result.error === 'template-missing') {
-            statusEl.textContent = 'Не удалось загрузить изображение приглашения. Обновите страницу и попробуйте снова.';
-          } else {
-            statusEl.textContent = 'Не удалось подготовить картинку. Попробуйте ещё раз.';
-          }
-          return;
-        }
-
-        var blob = result.blob;
-        var fileName = 'holiday-asia-' + currentNumber + '.png';
-
-        saveTicketBlob(blob, fileName, statusEl);
-      });
+      if (!currentTicketBlob) {
+        prepareCurrentTicket();
+        return;
+      }
+      statusEl.textContent = 'Сохраняем приглашение…';
+      saveTicketBlob(currentTicketBlob, currentTicketFileName, statusEl);
     });
   }
 

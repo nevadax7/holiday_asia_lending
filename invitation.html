@@ -94,8 +94,15 @@
         </div>
       </div>
     </div>
-    <button type="button" class="btn-save" id="save-btn">Сохранить</button>
-    <p class="ticket-save-status" id="ticket-save-status"></p>
+    <button type="button" class="form-ticket-preview ticket-result__preview" id="ticket-preview" aria-label="Открыть приглашение на весь экран" hidden>
+      <img id="ticket-image" alt="Приглашение Holiday Asia с номером участника">
+      <span>Нажмите на приглашение, чтобы открыть его на весь экран</span>
+    </button>
+    <div class="form-ticket-actions" id="ticket-actions" hidden>
+      <button type="button" class="btn-save" id="ticket-open-btn">Открыть на весь экран</button>
+      <button type="button" class="btn-save btn-save--primary" id="save-btn">Сохранить приглашение</button>
+    </div>
+    <p class="ticket-save-status" id="ticket-save-status" role="status" aria-live="polite"></p>
   </div>
 
   <canvas id="ticket-canvas" hidden></canvas>
@@ -121,6 +128,6 @@
   <p class="site-footer__copy">© Holiday Asia Co LTD</p>
 </footer>
 
-<script src="script.js?v=photo-1"></script>
+<script src="script.js?v=form-ticket-2"></script>
 </body>
 </html>

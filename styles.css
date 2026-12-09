@@ -1002,6 +1002,7 @@ body.lightbox-open{ overflow: hidden; }
   color: var(--text-muted);
   min-height: 1.2em;
 }
+.ticket-result__preview{ margin-top: 1rem; }
 
 /* ---------- client form ---------- */
 .form-page{ max-width: 880px; }
