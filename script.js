@@ -408,11 +408,25 @@
       ).join(', ');
     }
 
+    var messengerInputs = form.querySelectorAll('input[name="messenger"]');
+    Array.prototype.forEach.call(messengerInputs, function (input) {
+      input.addEventListener('change', function () {
+        if (!input.checked) return;
+        Array.prototype.forEach.call(messengerInputs, function (other) {
+          if (other !== input && (input.value === 'Не использую мессенджеры' || other.value === 'Не использую мессенджеры')) {
+            other.checked = false;
+          }
+        });
+        messengerError.textContent = '';
+      });
+    });
+
     function buildSubmissionPayload(participantNumber) {
       var clientName = document.getElementById('client-name').value.trim();
       var visitDate = document.getElementById('visit-date').value;
       var visitTime = document.getElementById('visit-time').value;
       return {
+        '_gotcha': form.querySelector('[name="_gotcha"]').value,
         'subject': 'Новая заявка — ' + clientName + ' — ' + visitDate + ' ' + visitTime,
         'Номер участника': participantNumber,
         'name': clientName,
@@ -488,6 +502,7 @@
       submitBtn.textContent = 'Отправляем…';
       statusEl.textContent = 'Пожалуйста, не закрывайте страницу.';
       var participantNumber = generateTicketNumber();
+      var payload = buildSubmissionPayload(participantNumber);
 
       fetch(form.action, {
         method: 'POST',
@@ -495,7 +510,7 @@
           'Content-Type': 'application/json',
           'Accept': 'application/json'
         },
-        body: JSON.stringify(buildSubmissionPayload(participantNumber))
+        body: JSON.stringify(payload)
       }).then(function (response) {
         if (!response.ok) throw new Error('formspree-submit-failed');
         return response.json();
@@ -503,6 +518,9 @@
         submitting = false;
         formCard.hidden = true;
         successBlock.hidden = false;
+        var visitLabel = payload['День посещения акции'].split('-').reverse().join('.') + ' в ' + payload['Желаемое время'];
+        document.getElementById('form-visit-summary').textContent = visitLabel + ' (время Вьетнама)';
+        document.getElementById('form-manager-link').href = 'https://wa.me/84814398308?text=' + encodeURIComponent('Здравствуйте! Я отправил(а) заявку Holiday Asia. Номер участника: ' + participantNumber + '. Желаемая дата и время: ' + visitLabel + '.');
         showFormTicket(participantNumber);
         successBlock.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }).catch(function () {

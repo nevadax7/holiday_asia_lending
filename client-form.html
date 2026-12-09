@@ -128,13 +128,14 @@
 
   <section class="form-success" id="form-success" hidden>
     <div class="form-success__icon">✓</div>
-    <h2>Спасибо! Анкета отправлена</h2>
-    <p>Мы получили ваши данные и свяжемся с вами для подтверждения записи. Ваше приглашение уже готово.</p>
+    <h2>Заявка отправлена!</h2>
 
     <div class="form-ticket-number">
       <span>Ваш номер участника</span>
       <strong id="form-ticket-number">0000000</strong>
     </div>
+    <p>Желаемая дата и время: <strong id="form-visit-summary"></strong></p>
+    <p>Менеджер свяжется с вами для подтверждения записи.</p>
 
     <button type="button" class="form-ticket-preview" id="form-ticket-preview" aria-label="Открыть приглашение на весь экран" hidden>
       <img id="form-ticket-image" alt="Приглашение Holiday Asia с номером участника">
@@ -142,9 +143,10 @@
     </button>
 
     <div class="form-ticket-actions" id="form-ticket-actions" hidden>
-      <button type="button" class="btn-save" id="form-ticket-open">Открыть на весь экран</button>
-      <button type="button" class="btn-save btn-save--primary" id="form-ticket-save">Сохранить приглашение</button>
+      <button type="button" class="btn-save" id="form-ticket-open">Открыть</button>
+      <button type="button" class="btn-save btn-save--primary" id="form-ticket-save">Сохранить</button>
     </div>
+    <p><a id="form-manager-link" class="btn-participate" href="https://wa.me/84814398308" target="_blank" rel="noopener">Связаться с менеджером в WhatsApp</a><br>+84 81 439 8308</p>
     <p class="ticket-save-status" id="form-ticket-status" role="status" aria-live="polite">Готовим приглашение…</p>
     <a href="invitation.html" class="btn-participate">Вернуться к приглашению</a>
     <canvas id="form-ticket-canvas" hidden></canvas>
@@ -156,6 +158,6 @@
   <p class="site-footer__copy">© Holiday Asia Co LTD</p>
 </footer>
 
-<script src="script.js?v=form-ticket-1"></script>
+<script src="script.js?v=form-success-20261209"></script>
 </body>
 </html>
