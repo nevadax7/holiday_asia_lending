@@ -1329,6 +1329,25 @@ body.lightbox-open{ overflow: hidden; }
   border-color: var(--gold);
   color: var(--gold);
 }
+.home-contact{
+  max-width: 680px; margin: 2rem auto 0; padding: 20px;
+  border: 1px solid var(--gold); border-radius: 24px;
+  background: rgba(255,255,255,.9); text-align: left;
+}
+.home-contact__whatsapp{ display:flex; align-items:center; justify-content:center; gap:14px; color:var(--teal-dark); text-decoration:none; padding:8px; }
+.home-contact__whatsapp svg{ width:36px; height:36px; flex-shrink:0; color:#168a49; }
+.home-contact__whatsapp small{ display:block; font-size:14px; margin-bottom:4px; }
+.home-contact__whatsapp strong{ font-size:22px; }
+.home-contact__directions{ margin-top:16px; border-top:1px solid var(--border); padding-top:16px; }
+.home-contact__directions summary{ cursor:pointer; list-style:none; font-size:18px; font-weight:700; color:var(--teal-dark); padding:8px; text-align:center; }
+.home-contact__directions summary::-webkit-details-marker{ display:none; }
+.home-contact__directions summary span{ display:inline-block; margin-left:8px; }
+.home-contact__directions[open] summary span{ transform:rotate(180deg); }
+.home-contact__directions p{ text-align:center; font-size:16px; }
+.home-contact__directions nav{ display:grid; gap:10px; }
+.home-contact__directions nav a{ padding:14px; border:1px solid var(--border); border-radius:12px; color:var(--teal-dark); text-decoration:none; text-align:center; font-size:16px; }
+.home-contact a:hover{ background:rgba(12,74,77,.06); border-radius:12px; }
+.home-contact a:focus-visible,.home-contact summary:focus-visible{ outline:3px solid var(--gold); outline-offset:3px; }
 .site-footer__copy{
   margin: 1.5rem 0 0;
   font-size: 12px;
