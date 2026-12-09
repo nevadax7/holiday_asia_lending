@@ -862,6 +862,8 @@ body.lightbox-open{ overflow: hidden; }
   margin: 2.5rem 0 1rem;
 }
 .btn-participate{
+  display: inline-block;
+  text-decoration: none;
   font-family: var(--font-sans);
   font-weight: 700;
   font-size: 15px;

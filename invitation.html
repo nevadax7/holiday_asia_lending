@@ -66,46 +66,8 @@
   </div>
 
   <div class="ticket-cta" id="ticket-cta">
-    <button type="button" class="btn-participate" id="participate-btn" aria-expanded="false" aria-controls="participation-options">Участвовать</button>
-    <div class="participation-options" id="participation-options" hidden>
-      <button type="button" class="participation-option participation-option--number" id="get-number-btn">
-        <span class="participation-option__title">Получить номер</span>
-        <span class="participation-option__note">Номер участника и приглашение</span>
-      </button>
-      <a class="participation-option participation-option--form" href="client-form.html">
-        <span class="participation-option__title">Заполнить форму</span>
-        <span class="participation-option__note">Запись на удобные дату и время</span>
-      </a>
-    </div>
+    <a class="btn-participate" href="client-form.html">Участвовать</a>
   </div>
-
-  <div class="ticket-result" id="ticket-result" hidden>
-    <div class="ticket-card" id="ticket-card">
-      <p class="ticket-card__brand">Holiday Asia</p>
-      <div class="ticket-card__columns">
-        <div class="ticket-card__col">
-          <p class="ticket-card__label">Ваш номер участника</p>
-          <p class="ticket-card__number" id="ticket-number">0000000</p>
-        </div>
-        <div class="ticket-card__divider"></div>
-        <div class="ticket-card__col">
-          <p class="ticket-card__label">Описание</p>
-          <p class="ticket-card__hint">Предъявите этот номер в офисе для регистрации и получения подарка</p>
-        </div>
-      </div>
-    </div>
-    <button type="button" class="form-ticket-preview ticket-result__preview" id="ticket-preview" aria-label="Открыть приглашение на весь экран" hidden>
-      <img id="ticket-image" alt="Приглашение Holiday Asia с номером участника">
-      <span>Нажмите на приглашение, чтобы открыть его на весь экран</span>
-    </button>
-    <div class="form-ticket-actions" id="ticket-actions" hidden>
-      <button type="button" class="btn-save" id="ticket-open-btn">Открыть на весь экран</button>
-      <button type="button" class="btn-save btn-save--primary" id="save-btn">Сохранить приглашение</button>
-    </div>
-    <p class="ticket-save-status" id="ticket-save-status" role="status" aria-live="polite"></p>
-  </div>
-
-  <canvas id="ticket-canvas" hidden></canvas>
 
   <div style="text-align:center; margin-top: 2rem;">
     <a href="index.html" class="back-link">← Назад</a>
@@ -128,6 +90,6 @@
   <p class="site-footer__copy">© Holiday Asia Co LTD</p>
 </footer>
 
-<script src="script.js?v=form-ticket-2"></script>
+<script src="script.js?v=direct-form-1"></script>
 </body>
 </html>
