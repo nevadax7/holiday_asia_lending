@@ -140,7 +140,7 @@
   // Используем то же приглашение, что показано на странице.
   var TICKET_TEMPLATE_SRC = document.getElementById('invite-media')
     ? document.getElementById('invite-media').getAttribute('data-src')
-    : 'invitation-hill-residence.png';
+    : 'invitation-discount-template.png?v=discount-20261209';
 
   function generateTicketNumber() {
     var bytes = new Uint32Array(1);
@@ -170,32 +170,16 @@
     try {
       var W = img.naturalWidth;
       var imageHeight = img.naturalHeight;
-      var footerHeight = Math.round(W * 0.30);
       canvas.width = W;
-      canvas.height = imageHeight + footerHeight;
+      canvas.height = imageHeight;
       ctx.drawImage(img, 0, 0, W, imageHeight);
-
-      ctx.fillStyle = '#f5efe5';
-      ctx.fillRect(0, imageHeight, W, footerHeight);
+      // The template already contains the complete invitation and discount.
+      // Only the blank participant-number field is personalized here.
       ctx.fillStyle = '#0c4a4d';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.font = '700 ' + Math.round(W * 0.034) + 'px Arial, sans-serif';
-      ctx.fillText('HOLIDAY ASIA', W * 0.5, imageHeight + W * 0.052);
-      ctx.font = '700 ' + Math.round(W * 0.019) + 'px Arial, sans-serif';
-      ctx.fillText('ВАШ НОМЕР УЧАСТНИКА', W * 0.28, imageHeight + W * 0.125);
       ctx.font = '800 ' + Math.round(W * 0.075) + 'px Arial, sans-serif';
-      ctx.fillText(number, W * 0.28, imageHeight + W * 0.205, W * 0.46);
-
-      ctx.fillStyle = '#b99b60';
-      ctx.fillRect(W * 0.55, imageHeight + W * 0.09, Math.max(1, W * 0.001), W * 0.18);
-      ctx.fillStyle = '#0c4a4d';
-      ctx.font = '700 ' + Math.round(W * 0.019) + 'px Arial, sans-serif';
-      ctx.fillText('ОПИСАНИЕ', W * 0.77, imageHeight + W * 0.125);
-      ctx.font = '400 ' + Math.round(W * 0.018) + 'px Arial, sans-serif';
-      ['Предъявите этот номер', 'в офисе для регистрации', 'и получения подарка'].forEach(function (line, i) {
-        ctx.fillText(line, W * 0.77, imageHeight + W * (0.17 + i * 0.031));
-      });
+      ctx.fillText(number, W * 0.28, imageHeight * 0.885, W * 0.46);
 
       canvas.toBlob(function (blob) {
         if (!blob) { callback({ error: 'toblob-failed' }); return; }
