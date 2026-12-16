@@ -137,10 +137,9 @@
 
   // ---------- invitation page: participation number + save-to-gallery ----------
 
-  // Используем то же приглашение, что показано на странице.
-  var TICKET_TEMPLATE_SRC = document.getElementById('invite-media')
-    ? document.getElementById('invite-media').getAttribute('data-src')
-    : 'invitation-discount-template.png?v=discount-20261209';
+  // Сохраняем оборотную сторону: на ней предусмотрено отдельное поле номера.
+  // Один и тот же шаблон используется после участия и после отправки анкеты.
+  var TICKET_TEMPLATE_SRC = 'invitation-back.png?v=bavarian-20261216';
 
   function generateTicketNumber() {
     var bytes = new Uint32Array(1);
@@ -178,8 +177,8 @@
       ctx.fillStyle = '#0c4a4d';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.font = '800 ' + Math.round(W * 0.075) + 'px Arial, sans-serif';
-      ctx.fillText(number, W * 0.28, imageHeight * 0.885, W * 0.46);
+      ctx.font = '800 ' + Math.round(W * 0.022) + 'px Arial, sans-serif';
+      ctx.fillText(number, W * 0.848, imageHeight * 0.936, W * 0.16);
 
       canvas.toBlob(function (blob) {
         if (!blob) { callback({ error: 'toblob-failed' }); return; }
