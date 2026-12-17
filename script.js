@@ -137,9 +137,9 @@
 
   // ---------- invitation page: participation number + save-to-gallery ----------
 
-  // Сохраняем оборотную сторону: на ней предусмотрено отдельное поле номера.
-  // Один и тот же шаблон используется после участия и после отправки анкеты.
-  var TICKET_TEMPLATE_SRC = 'invitation-back.png?v=bavarian-20261216';
+  // После участия сохраняем лицевую сторону приглашения.
+  // Персональный номер дорисовывается на том же PNG в блоке под картинкой.
+  var TICKET_TEMPLATE_SRC = 'invitation-front.png?v=bavarian-front-ticket-20261216';
 
   function generateTicketNumber() {
     var bytes = new Uint32Array(1);
@@ -169,16 +169,40 @@
     try {
       var W = img.naturalWidth;
       var imageHeight = img.naturalHeight;
+      var panelHeight = Math.round(imageHeight * 0.55);
+      var panelTop = imageHeight;
       canvas.width = W;
-      canvas.height = imageHeight;
+      canvas.height = imageHeight + panelHeight;
       ctx.drawImage(img, 0, 0, W, imageHeight);
-      // The template already contains the complete invitation and discount.
-      // Only the blank participant-number field is personalized here.
+
+      // Номер становится частью самого изображения, как в образце билета.
+      ctx.fillStyle = '#f7f1e7';
+      ctx.fillRect(0, panelTop, W, panelHeight);
+
       ctx.fillStyle = '#0c4a4d';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.font = '800 ' + Math.round(W * 0.022) + 'px Arial, sans-serif';
-      ctx.fillText(number, W * 0.848, imageHeight * 0.936, W * 0.16);
+      ctx.font = '800 ' + Math.round(W * 0.039) + 'px Arial, sans-serif';
+      ctx.fillText('HOLIDAY ASIA', W * 0.5, panelTop + panelHeight * 0.18);
+
+      ctx.strokeStyle = '#caa759';
+      ctx.lineWidth = Math.max(2, Math.round(W * 0.0012));
+      ctx.beginPath();
+      ctx.moveTo(W * 0.55, panelTop + panelHeight * 0.33);
+      ctx.lineTo(W * 0.55, panelTop + panelHeight * 0.88);
+      ctx.stroke();
+
+      ctx.font = '800 ' + Math.round(W * 0.023) + 'px Arial, sans-serif';
+      ctx.fillText('ВАШ НОМЕР УЧАСТНИКА', W * 0.275, panelTop + panelHeight * 0.45);
+      ctx.font = '800 ' + Math.round(W * 0.078) + 'px Arial, sans-serif';
+      ctx.fillText(number, W * 0.275, panelTop + panelHeight * 0.70, W * 0.46);
+
+      ctx.font = '800 ' + Math.round(W * 0.023) + 'px Arial, sans-serif';
+      ctx.fillText('ОПИСАНИЕ', W * 0.775, panelTop + panelHeight * 0.45);
+      ctx.font = '400 ' + Math.round(W * 0.021) + 'px Arial, sans-serif';
+      ctx.fillText('Предъявите этот номер', W * 0.775, panelTop + panelHeight * 0.61);
+      ctx.fillText('в офисе для регистрации', W * 0.775, panelTop + panelHeight * 0.72);
+      ctx.fillText('и получения подарка', W * 0.775, panelTop + panelHeight * 0.83);
 
       canvas.toBlob(function (blob) {
         if (!blob) { callback({ error: 'toblob-failed' }); return; }
